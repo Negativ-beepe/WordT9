@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Word Counter</title>
+    <link rel="stylesheet" href="styles.css">
+    
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;700&display=swap" rel="stylesheet">
+    
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+    
+    <div id="word-counter-display">
+        <button id="settings-button" title="Настройки" data-tooltip="Настройки">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09A1.65 1.65 0 0 0 15 4.6a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+        </button>
+
+        <button id="clear-button" title="Очистить текст" data-tooltip="Очистить">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l3 0l15 0"></path><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M9 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"></path><path d="M10 11l0 6"></path><path d="M14 11l0 6"></path></svg>
+        </button>
+
+        <div id="count-block"> 
+            <span id="word-count">0</span>
+        </div>
+        
+        <button id="copy-button" title="Скопировать текст" data-tooltip="Скопировать">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+        </button>
+    </div>
+
+    <div class="main-content">
+        <div id="text-display"></div> <textarea id="text-area" autofocus></textarea>
+        
+        <div id="custom-cursor"></div>
+    </div>
+
+    <div id="settings-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h2>Настройки</h2>
+            
+            <div class="setting-group">
+                <h3>Внешний вид</h3>
+                <div class="setting-item">
+                    <label for="smooth-typing-enabled">Плавное появление текста</label>
+                    <input type="checkbox" id="smooth-typing-enabled">
+                </div>
+                <div class="setting-item">
+                    <label for="smooth-cursor-enabled">Плавное перемещение каретки</label>
+                    <input type="checkbox" id="smooth-cursor-enabled" checked>
+                </div>
+            </div>
+
+            <div class="setting-group">
+                <h3>T9 (Автозамена)</h3>
+                <div class="setting-item">
+                    <label for="t9-enabled">Включить T9</label>
+                    <input type="checkbox" id="t9-enabled">
+                </div>
+                <div class="setting-item">
+                    <label for="t9-dictionary">Словарь T9 (формат: ч=я,п=н)</label>
+                    <textarea id="t9-dictionary" rows="4">ч=я</textarea>
+                </div>
+            </div>
+
+            <div class="setting-group">
+                <h3>Звук</h3>
+                <div class="setting-item">
+                    <label for="sound-enabled">Включить звук печати</label>
+                    <input type="checkbox" id="sound-enabled" checked>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
+
